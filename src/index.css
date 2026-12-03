@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", system-ui, sans-serif;
+  --font-display: "Comfortaa", "Quicksand", sans-serif;
+  --color-ivory: #ffffff;
+  --color-crema: #f7f1e5;
+  --color-ink: #0a0806;
+  --color-roast: #14100b;
+  --color-gold: #9c6f16;
+  --color-glow: #f0c15f;
+  --color-mist: #5d4e3f;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes drift { from { transform: scale(1.03) } to { transform: scale(1.12) } }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift, .marquee { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* bright gold, for dark backgrounds */
+.gold-text {
+  background: linear-gradient(180deg, #ffeab0, #f0c15f 45%, #b9862a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.5));
+}
+
+/* deep gold, for light backgrounds */
+.gold-text-dark {
+  background: linear-gradient(180deg, #c8922a, #9c6f16 55%, #6b4a0c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin 22s linear infinite; }
+
+.gold-text-dark {
+  background: linear-gradient(180deg, #c8922a, #9c6f16 55%, #6b4a0c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.menu-item { opacity: 0; animation: menu-in .5s cubic-bezier(.2,.7,.2,1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift, .marquee, .spin-slow, .spin-reverse { animation: none; }
+  .menu-item { animation: none; opacity: 1; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
