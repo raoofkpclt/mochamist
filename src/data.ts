@@ -5,6 +5,10 @@ export const SHOP = {
   address: 'Mundoth, Ulliyeri, Kozhikode, Kerala',
   launch: 'Soft launch on 11 December 2026',
   instagram: 'https://www.instagram.com/mochamistcafe?dmpr=ajIwaXRmZ3N0ZThr', // TODO
+  carWash: {
+    status: 'soon' as 'soon' | 'open', // change to 'open' when the car wash starts
+    note: 'Car wash service coming soon',
+  },
 }
 export const nav = [
   { to: '/', label: 'Home' }, { to: '/menu', label: 'Menu' }, { to: '/gallery', label: 'Gallery' },

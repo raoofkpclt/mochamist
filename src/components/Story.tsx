@@ -1,6 +1,9 @@
 import { Photo, Reveal } from "./ui";
+import { SHOP } from "../data";
 
 export default function Story() {
+  const carWashSoon = SHOP.carWash.status === "soon";
+
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:px-8 lg:grid-cols-[1.05fr_1fr]">
       <Reveal>
@@ -14,12 +17,22 @@ export default function Story() {
             car be boring? Our logo says it, a steering wheel, a steaming cup
             and a road running between two leaves.
           </p>
-          <p>
-            So we built one place with two halves. A cafe where the tea is
-            strong, the coffee is hand brewed and the Malabar snacks come out
-            hot. And a car wash centre next door, so while your car shines, you
-            sit back and enjoy yourself.
-          </p>
+          {carWashSoon ? (
+            <p>
+              So we are building one place with two halves. A cafe where the tea
+              is strong, the coffee is hand brewed and the Malabar snacks come
+              out hot. And a car wash centre next door, which is still loading.
+              When it is ready, your car will shine while you sit back and enjoy
+              yourself.
+            </p>
+          ) : (
+            <p>
+              So we built one place with two halves. A cafe where the tea is
+              strong, the coffee is hand brewed and the Malabar snacks come out
+              hot. And a car wash centre next door, so while your car shines,
+              you sit back and enjoy yourself.
+            </p>
+          )}
           <p>
             Friends meet here, families stop on the way, and strangers leave
             with a favourite order. That is the hangout we wanted to make.

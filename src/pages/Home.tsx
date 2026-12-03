@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Button, Reveal } from "../components/ui";
 import { SHOP } from "../data";
 import Story from "../components/Story";
@@ -6,11 +7,34 @@ import V60 from "../components/V60";
 import MenuBoard from "../components/MenuBoard";
 import ChayaCulture from "../components/ChayaCulture";
 
+const carWashSoon = SHOP.carWash.status === "soon";
+
+const washMessages = [
+  "Loading the foam…",
+  "Warming up the pressure washer…",
+  "Polishing the water…",
+  "Buffing the shine…",
+  "Almost ready…",
+];
+
+function WashStatus() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % washMessages.length), 2200);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span aria-live="off" className="inline-block min-h-[1.5em]">
+      {washMessages[i]}
+    </span>
+  );
+}
+
 const words = [
   "Kerala chaya",
   "V60 coffee",
   "Malabar snacks",
-  "Car wash",
+  carWashSoon ? "Car wash loading…" : "Car wash",
   "Sulaimani",
   "Hangout",
 ];
@@ -55,6 +79,12 @@ export default function Home() {
               Sip something good while your car shines.
             </p>
 
+            {carWashSoon && (
+              <p className="mt-2 text-sm font-semibold text-gold md:text-right">
+                Cafe opens 11 December · Car wash loading…
+              </p>
+            )}
+
             <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8 md:justify-end">
               <Button to="/menu">See the menu</Button>
               <Button to="/contact" solid={false}>
@@ -85,6 +115,42 @@ export default function Home() {
 
       <Story />
       <Services />
+
+      {/* CAR WASH: loading */}
+      {carWashSoon && (
+        <section className="mx-auto max-w-7xl px-5 pb-6 md:px-8">
+          <Reveal>
+            <div className="flex flex-col items-center gap-5 rounded-3xl bg-ink px-6 py-8 text-center text-crema ring-1 ring-glow/30 md:flex-row md:justify-between md:px-10 md:text-left">
+              <div className="w-full max-w-md">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-glow">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-glow" />
+                  <WashStatus />
+                </p>
+                <h2 className="h-display mt-2 text-2xl sm:text-3xl md:text-4xl">
+                  Car wash at Mochamist
+                </h2>
+                <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-gold to-glow" />
+                </div>
+                <p className="mt-4 text-crema/80">
+                  Setting up the bay. Have a chaya with us while your car's
+                  turn gets ready.
+                </p>
+              </div>
+              <Button
+                href={`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(
+                  "Hi, please let me know when the car wash starts."
+                )}`}
+                solid={false}
+                onDark
+              >
+                Notify me
+              </Button>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       <V60 />
       <ChayaCulture />
 
